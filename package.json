@@ -1,0 +1,55 @@
+{
+  "name": "claudecodeui-visual-editor",
+  "version": "1.0.0",
+  "description": "Visual Editor plugin for ClaudecodeUI - Bidirectional canvas for Next.js/Tailwind components",
+  "main": "dist/backend/index.js",
+  "scripts": {
+    "build": "node scripts/build-all.js",
+    "build:frontend": "node scripts/build-frontend.js",
+    "build:backend": "node scripts/build-backend.js",
+    "build:visual-editor": "cd visual-editor-core && npm run build",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:visual-editor\"",
+    "dev:backend": "tsx watch src/backend/index.ts",
+    "dev:visual-editor": "cd visual-editor-core && npm run dev",
+    "start": "node dist/backend/index.js",
+    "postinstall": "node scripts/postinstall.js",
+    "clean": "rm -rf dist visual-editor-core/.next"
+  },
+  "keywords": [
+    "claudecodeui",
+    "plugin",
+    "visual-editor",
+    "design-system",
+    "nextjs",
+    "tailwind",
+    "mcp"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chokidar": "^3.6.0",
+    "ws": "^8.17.0",
+    "yaml": "^2.4.2",
+    "ts-morph": "^21.0.0",
+    "postcss": "^8.4.38",
+    "postcss-value-parser": "^4.2.0",
+    "glob": "^10.4.1",
+    "portfinder": "^1.0.32",
+    "tree-kill": "^1.2.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "@types/ws": "^8.5.10",
+    "@types/glob": "^8.1.0",
+    "typescript": "^5.4.5",
+    "tsx": "^4.11.0",
+    "esbuild": "^0.21.3",
+    "concurrently": "^8.2.2",
+    "vite": "^5.2.11",
+    "@vitejs/plugin-react": "^4.2.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
