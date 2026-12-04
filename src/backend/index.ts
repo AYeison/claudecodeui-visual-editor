@@ -138,6 +138,15 @@ class VisualEditorBackend {
     console.log(`- Sync Engine WS: puerto ${this.config.defaultPort + 100}`);
     console.log(`- Plugin WS: puerto ${this.config.defaultPort + 200}`);
     console.log(`- MCP Server: stdio`);
+
+    // Notificar a ClaudecodeUI que el servidor está listo
+    // cloudcli espera esta línea en stdout para saber que el plugin server está listo
+    process.stdout.write(JSON.stringify({
+      ready: true,
+      port: this.config.defaultPort + 200, // Plugin WS port
+      syncPort: this.config.defaultPort + 100,
+      mcp: 'stdio'
+    }) + '\n');
   }
 
   async stop(): Promise<void> {
