@@ -26,7 +26,7 @@
 ### 1. En ClaudecodeUI
 ```
 Settings → Plugins → "Install from Git"
-→ https://github.com/tu-usuario/claudecodeui-visual-editor
+→ https://github.com/AYeison/claudecodeui-visual-editor
 → Click Install
 ```
 
@@ -77,7 +77,7 @@ Abre cualquier proyecto Next.js en ClaudecodeUI → Tab "Visual Editor" → Empi
 
 ```bash
 # Clonar
-git clone https://github.com/tu-usuario/claudecodeui-visual-editor
+git clone https://github.com/AYeison/claudecodeui-visual-editor
 cd claudecodeui-visual-editor
 
 # Instalar dependencias
@@ -228,7 +228,7 @@ El extractor detecta automáticamente tokens de:
 {
   "config": {
     "projects": ["/ruta/proyecto1", "/ruta/proyecto2"],
-    "defaultPort": 3001,
+    "defaultPort": 4500,
     "deviceFrames": ["mobile", "tablet", "desktop"],
     "autoScan": true,
     "tokenSources": ["tailwind", "css-vars", "theme-json", "shadcn"]
@@ -238,7 +238,7 @@ El extractor detecta automáticamente tokens de:
 
 Variables de entorno:
 ```bash
-PORT=3001                    # Puerto base
+PORT=4500                    # Puerto base
 PROJECTS=/path1,/path2       # Proyectos auto-registrados
 DEVICE_FRAMES=mobile,desktop # Frames habilitados
 AUTO_SCAN=true               # Auto-escanear al detectar
@@ -249,9 +249,10 @@ TOKEN_SOURCES=tailwind,css-vars # Fuentes de tokens
 
 | Servicio | Puerto (base + offset) |
 |----------|------------------------|
-| Dev Server (Next.js) | `3001` + N por proyecto |
-| Sync Engine WS | `3101` (base + 100) |
-| Plugin WS (ClaudecodeUI) | `3201` (base + 200) |
+| Dev Server (Next.js) | `4500` + N por proyecto |
+| Sync Engine WS | `4600` (base + 100) |
+| Plugin WS (ClaudecodeUI) | `4700` (base + 200) |
+| Visual Editor Core (Next.js) | `4800` |
 | MCP Server | stdio (no puerto) |
 
 ## 🐛 Troubleshooting
@@ -262,7 +263,7 @@ TOKEN_SOURCES=tailwind,css-vars # Fuentes de tokens
 3. Revisa logs del backend: `npm run dev:backend`
 
 ### WebSocket no conecta
-1. Puerto 3101 libre?
+1. Puerto 4600 libre?
 2. Firewall/antivirus bloqueando?
 3. Proyecto registrado correctamente?
 

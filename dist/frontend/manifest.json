@@ -1,0 +1,47 @@
+{
+  "name": "visual-editor",
+  "displayName": "Visual Editor",
+  "description": "Canvas visual bidireccional multi-proyecto para componentes Next.js/Tailwind/React. Inspector de props, design tokens, device frames, y sync en vivo con Claude Code vía MCP.",
+  "version": "1.0.0",
+  "entry": "dist/frontend/entry.js",
+  "type": "react",
+  "slot": "tab",
+  "server": "dist/backend/index.js",
+  "permissions": [
+    "filesystem",
+    "network",
+    "subprocess",
+    "project-context"
+  ],
+  "config": {
+    "projects": {
+      "type": "array",
+      "description": "Rutas de proyectos a vigilar (opcional, auto-detecta desde ClaudecodeUI)",
+      "default": []
+    },
+    "defaultPort": {
+      "type": "number",
+      "default": 4500,
+      "description": "Puerto base para dev servers (se auto-incrementa por proyecto)"
+    },
+    "deviceFrames": {
+      "type": "array",
+      "default": ["mobile", "tablet", "desktop"],
+      "description": "Device frames disponibles en el canvas"
+    },
+    "autoScan": {
+      "type": "boolean",
+      "default": true,
+      "description": "Escanear componentes automáticamente al detectar proyecto"
+    },
+    "tokenSources": {
+      "type": "array",
+      "default": ["tailwind", "css-vars", "theme-json", "shadcn"],
+      "description": "Fuentes de design tokens a extraer"
+    }
+  },
+  "author": "",
+  "license": "MIT",
+  "repository": "https://github.com/AYeison/claudecodeui-visual-editor",
+  "homepage": "https://github.com/AYeison/claudecodeui-visual-editor#readme"
+}

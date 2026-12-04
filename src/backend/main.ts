@@ -6,7 +6,7 @@ import * as path from 'path';
 async function main() {
   const backend = new VisualEditorBackend({
     projects: process.env.PROJECTS?.split(',').filter(Boolean) || [],
-    defaultPort: parseInt(process.env.PORT || '3001'),
+    defaultPort: parseInt(process.env.PORT || '4500'),
     deviceFrames: (process.env.DEVICE_FRAMES || 'mobile,tablet,desktop').split(','),
     autoScan: process.env.AUTO_SCAN !== 'false',
     tokenSources: (process.env.TOKEN_SOURCES || 'tailwind,css-vars,theme-json,shadcn').split(','),
@@ -16,7 +16,7 @@ async function main() {
 }
 
 // Verificar si es el módulo principal (ESM)
-const isMainModule = import.meta.url === `file://${process.argv[1]}`;
+const isMainModule = import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}`;
 
 if (isMainModule) {
   main().catch((error) => {

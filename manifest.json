@@ -21,7 +21,7 @@
     },
     "defaultPort": {
       "type": "number",
-      "default": 3001,
+      "default": 4500,
       "description": "Puerto base para dev servers (se auto-incrementa por proyecto)"
     },
     "deviceFrames": {
@@ -42,6 +42,6 @@
   },
   "author": "",
   "license": "MIT",
-  "repository": "https://github.com/your-user/claudecodeui-visual-editor",
-  "homepage": "https://github.com/your-user/claudecodeui-visual-editor#readme"
+  "repository": "https://github.com/AYeison/claudecodeui-visual-editor",
+  "homepage": "https://github.com/AYeison/claudecodeui-visual-editor#readme"
 }
